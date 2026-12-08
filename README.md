@@ -6,11 +6,11 @@ A Streamlit dashboard for the Product Line Profitability and Margin Performance 
 
 | File | What it does |
 
-| `app.py` | The dashboard (4 tabs, the sidebar filters and the Data Quality panel) |
-| `data_quality.py` | Checks and cleans any file that is loaded, in memory only |
-| `test_dashboard.py` | Automated checks (52 of them) |
-| `requirements.txt` | The Python packages needed |
-| `Nassau Candy Distributor - Cleaned.csv` | The data. Keep it next to app.py or in the folder above it |
+1.  `app.py` | The dashboard (4 tabs, the sidebar filters and the Data Quality panel) 
+2.  `data_quality.py` | Checks and cleans any file that is loaded, in memory only 
+3.  `test_dashboard.py` | Automated checks (52 of them) 
+4.  `requirements.txt` | The Python packages needed 
+5.  `Nassau Candy Distributor - Cleaned.csv` | The data. Keep it next to app.py or in the folder above it 
 
 ## How to run it on your Mac
 
