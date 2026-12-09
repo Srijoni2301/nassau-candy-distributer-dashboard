@@ -5,7 +5,7 @@ An interactive Streamlit dashboard that shows which products and divisions make 
 ## Project Links
 
 - **GitHub repository:** https://github.com/Srijoni2301/nassau-candy-distributer-dashboard 
-- **Research paper and executive summary:** (link to be added)
+- **Research paper and executive summary:** https://drive.google.com/drive/folders/1lAASuN9zIoSC5i5yLj0G85aDQKcYx--R?usp=sharing
 - **Live dashboard:** https://candy-distributer-dashboard.streamlit.app/ 
 - **Explanation video:** (link to be added)
 - **Feedback video:** https://youtu.be/ywXBZ8XaR-8 
