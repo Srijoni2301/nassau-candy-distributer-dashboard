@@ -52,7 +52,7 @@ Total Sales, Gross Profit, Gross Margin % and Units Sold. The cards show short n
 
 ### Data Quality panel (left sidebar)
 
-Every file that is loaded is checked and cleaned in memory. The panel shows the rows loaded, rows fixed, columns (none dropped), checks passed, the changes made and the items that were flagged but kept. It has two buttons: **Download cleaned CSV** and **Download change log** (every changed cell, before and after).
+Every file that is loaded is checked and cleaned in memory. The panel starts closed so the filters stay in view; click it to open it. It shows the rows loaded, rows fixed, columns (none dropped), checks passed, the changes made and the items that were flagged but kept. It has two buttons: **Download cleaned CSV** and **Download change log** (every changed cell, before and after).
 
 You can also upload your own CSV with the same columns, including the raw file.
 

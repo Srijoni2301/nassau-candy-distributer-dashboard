@@ -25,12 +25,12 @@ DATE_FMT = "%d-%m-%Y"
 
 # Approved fixes: (column, wrong value, right value, why)
 FIXES = [("Product Name", "Wonka Bar -Scrumdiddlyumptious", "Wonka Bar - Scrumdiddlyumptious",
-          "Missing space in the product name (approved on Day 1).")]
+          "Missing space in the product name.")]
 UNKNOWN = "Unknown"
 DATE_COLS = ["Order Date", "Ship Date"]
 # How to fill blank numbers: "derive" = work out from the other columns, else leave blank. "leave" = never fill.
 NUMBER_BLANKS = "derive"
-# Other date formats we can read. Day comes first when the order is unclear, as in the rest of this project.
+# Other date formats we can read. The day comes first when the order is unclear.
 OTHER_DATE_FORMATS = ["%d/%m/%Y", "%d.%m.%Y", "%d %m %Y", "%Y-%m-%d", "%Y/%m/%d", "%Y.%m.%d", "%d-%m-%y", "%d/%m/%y",
                       "%d %b %Y", "%d %B %Y", "%d-%b-%Y", "%d-%B-%Y", "%b %d, %Y", "%B %d, %Y", "%b %d %Y", "%B %d %Y",
                       "%Y-%m-%d %H:%M:%S", "%Y-%m-%dT%H:%M:%S", "%d-%m-%Y %H:%M:%S", "%d/%m/%Y %H:%M"]
@@ -223,7 +223,7 @@ def clean(raw):
         date_row,
         chk("Ship date not before order date", ship_before, "No ship date comes before its order date.",
             f"{plural(ship_before, 'row')} ship before the order date."),
-        chk("No extra spaces in text", spaces, "No extra spaces in any text column.", f"{plural(spaces, 'cell')} with extra spaces. Reported only."),
+        chk("No extra spaces in text", spaces, "No extra spaces in any text column.", f"{plural(spaces, 'cell')} with extra spaces. Shown here only, not changed."),
     ]
     rep["checks"] = pd.DataFrame(checks)
 
@@ -232,16 +232,16 @@ def clean(raw):
     lead = (sd - od).dt.days
     if sd.notna().any():
         far = int((lead > 365).sum())
-        flags.append({"Flag": "Ship dates look unreal", "Rows": far,
+        flags.append({"Flag": "Ship dates far after order dates", "Rows": far,
                       "Note": f"Ship dates run from {sd.min():%d-%m-%Y} to {sd.max():%d-%m-%Y}. {plural(far, 'row')} ship more than a year "
-                              "after the order. Ship dates are not used in this project."})
+                              "after the order. Ship dates are not used in this analysis."})
     oid_year = cl["Order ID"].str.split("-").str[1]
     yr_mis = int((od.notna() & (oid_year != od.dt.year.astype("Int64").astype(str))).sum())
     flags.append({"Flag": "Order ID year differs from order date", "Rows": yr_mis,
                   "Note": "The year inside the Order ID does not match the order date year. Order ID is used as a label only."})
     pc4 = int(((cl["Country/Region"] == "United States") & (cl["Postal Code"].str.len() == 4)).sum())
     flags.append({"Flag": "US postal codes with 4 digits", "Rows": pc4,
-                  "Note": "The leading zero was lost. Left as is until the mentor replies."})
+                  "Note": "The leading zero was lost. Left as it is in the source data. This does not affect profit numbers."})
     known = cl[(cl["City"] != UNKNOWN) & (cl["Customer ID"] != UNKNOWN)]
     cc = known.groupby("Customer ID")["City"].nunique()
     multi = cc[cc > 1].index
@@ -251,11 +251,12 @@ def clean(raw):
     pm["m"] = pm.G / pm.S
     for p, x in pm[pm.m < 0.20].iterrows():
         flags.append({"Flag": f"Very low margin: {p}", "Rows": int((cl["Product Name"] == p).sum()),
-                      "Note": f"Margin is {x.m * 100:.1f}%. Cost kept as is because it is a key finding."})
+                      "Note": f"Margin is {x.m * 100:.1f}%. Cost kept as it is, because this low margin is a real finding."})
     fz = cl["Product Name"] == "Fizzy Lifting Drinks"
     if fz.any():
-        flags.append({"Flag": "Fizzy Lifting Drinks division", "Rows": int(fz.sum()),
-                      "Note": f"In the data it is in {', '.join(sorted(cl.loc[fz, 'Division'].unique()))}. The brief says Other. "
+        fz_div = ", ".join(sorted(cl.loc[fz, "Division"].unique()))
+        flags.append({"Flag": f"Fizzy Lifting Drinks listed under {fz_div}", "Rows": int(fz.sum()),
+                      "Note": f"The data puts it in {fz_div}. The product list from Nassau Candy puts it in Other. "
                               "Kept as in the data."})
     # duplicate-looking columns: same values, or a perfect one to one match
     dup_cols = []
@@ -268,7 +269,7 @@ def clean(raw):
                   and cl.groupby(b)[a].nunique().max() == 1):
                 dup_cols.append((a, b, "one to one match"))
     for a, b, how in dup_cols:
-        flags.append({"Flag": f"Duplicate-looking columns: {a} = {b}", "Rows": len(cl),
+        flags.append({"Flag": f"{a} and {b} always match (both kept)", "Rows": len(cl),
                       "Note": f"These two columns carry the same information ({how}). Both kept, not removed."})
     rep["flags"] = pd.DataFrame(flags)
     rep["dup_cols"] = dup_cols

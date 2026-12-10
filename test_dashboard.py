@@ -120,7 +120,7 @@ check("KPI cards show short numbers ($141.8K, $93.4K, 65.9%, 38.7K)",
 check("Hover help on each KPI card gives the exact number",
       all((m.proto.help or "").startswith("Exact: ") for m in at.metric if m.label in
           ("Total Sales", "Gross Profit", "Gross Margin %", "Units Sold")))
-check("Only the 4 main tabs are shown", len(at.tabs) == 4 and "Data Quality" not in [t.label for t in at.tabs],
+check("Only the 4 main tabs are shown", len(at.tabs) == 4 and not any("Data Quality" in t.label for t in at.tabs),
       str([t.label for t in at.tabs]))
 check("Sidebar Data Quality panel has both download buttons",
       len([b for b in at.sidebar.get("download_button")]) == 2)
